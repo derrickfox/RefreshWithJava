@@ -1,0 +1,51 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Tomcat",
+            "type": "shell",
+            "command": "mvn",
+            "args": [
+                "war:exploded",
+                "cargo:run",
+                "-Dcargo.jvmargs=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8001"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "isBackground": true,
+            "problemMatcher": [
+                {
+                    "pattern": [
+                        {
+                            "regexp": ".",
+                            "file": 1,
+                            "location": 2,
+                            "message": 3
+                        }
+                    ],
+                    "background": {
+                        "activeOnStart": true,
+                        "beginsPattern": "^.*Starting container.*$",
+                        "endsPattern": "^.*Started in.*$"
+                    }
+                }
+            ],
+            "dependsOn": "Watch JSPs"
+        },
+        {
+            "label": "Watch JSPs",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/watch.ps1"
+            ],
+            "isBackground": true,
+            "problemMatcher": []
+        }
+    ]
+}

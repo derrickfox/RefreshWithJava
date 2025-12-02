@@ -1,0 +1,10 @@
+target/
+*.log
+.classpath
+.project
+.settings/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+*.class
